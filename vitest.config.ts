@@ -1,0 +1,14 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    include: ["test/**/*.test.ts"],
+    environment: "node",
+    // 插件源码用构建期替换的 `DECODE`，测试里由 setup 提供运行时实现。
+    setupFiles: ["./test/setup.ts"],
+    // 测试会安装全局 mock 宿主并共享插件模块状态，按文件串行执行。
+    fileParallelism: false,
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
+  },
+});
